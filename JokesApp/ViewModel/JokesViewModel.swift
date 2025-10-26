@@ -14,8 +14,20 @@ class JokesViewModel: ObservableObject {
     @Published var jokesArray = [JokesModel]()
     let webService = WebService()
     
-    func fetchJokes(url: URL) {
-        webService.downloadJokes(url: url) { result in
+    
+    func fetchJokesAsync(url: URL) async{
+        
+        do {
+            let jokes = try await webService.downloadJokesAsync(url: url)
+            self.jokesArray.append(jokes)
+                
+        }catch {
+            print(error.localizedDescription)
+        }
+    }
+    
+    func fetchJokesEscaping(url: URL) {
+        webService.downloadJokesEscaping(url: url) { result in
             switch result {
             case .success(let joke):
                 DispatchQueue.main.async {
@@ -29,6 +41,8 @@ class JokesViewModel: ObservableObject {
                     print("Parsing Error")
                 case .serverError:
                     print("Server Error")
+                case .noData:
+                    print("No Data")
                 }
             }
         }

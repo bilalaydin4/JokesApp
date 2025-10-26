@@ -31,14 +31,24 @@ struct MainView: View {
                 
             }
             .toolbar(content: {
+                
+                
                 Button("Get a new joke"){
-                    jokesVM.fetchJokes(url: URL(string: "https://api.chucknorris.io/jokes/random")!)
+                   // jokesVM.fetchJokesEscaping(url: URL(string: "https://api.chucknorris.io/jokes/random")!)
+                    Task {
+                        await jokesVM.fetchJokesAsync(url: URL(string: "https://api.chucknorris.io/jokes/random")!)
+                    }
                 }
+                
             })
             .navigationTitle("Jokes App")
-            .onAppear {
-                jokesVM.fetchJokes(url: URL(string: "https://api.chucknorris.io/jokes/random")!)
+            
+            .task {
+               await jokesVM.fetchJokesAsync(url: URL(string: "https://api.chucknorris.io/jokes/random")!)
             }
+            /*.onAppear {
+                jokesVM.fetchJokesEscaping(url: URL(string: "https://api.chucknorris.io/jokes/random")!)
+            }*/
         }
         
        

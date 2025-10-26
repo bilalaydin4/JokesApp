@@ -10,8 +10,23 @@ import Foundation
 
 class WebService {
     
-    //
-    func downloadJokes(url: URL, completion: @escaping (Result<JokesModel, WebServiceError>) -> ()) {
+    
+    // with async await
+    func downloadJokesAsync(url: URL) async throws -> JokesModel{
+        
+        let (data, response) = try await URLSession.shared.data(from: url)
+        
+        let joke = try JSONDecoder().decode(JokesModel.self, from: data)
+        
+        return joke
+    }
+    
+    
+    
+    
+    
+    // with escaping
+    func downloadJokesEscaping(url: URL, completion: @escaping (Result<JokesModel, WebServiceError>) -> ()) {
        
         URLSession.shared.dataTask(with: url) { data, response, error in
             if let _ = error {
@@ -23,6 +38,8 @@ class WebService {
                 }else {
                     completion(.failure(.parsingError))
                 }
+            }else {
+                completion(.failure(.noData))
             }
         }.resume()
     }
@@ -34,4 +51,5 @@ class WebService {
 enum WebServiceError: Error {
     case serverError
     case parsingError
+    case noData
 }
