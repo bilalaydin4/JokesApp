@@ -7,8 +7,8 @@
 
 import Foundation
 
-
-struct JokesModel: Hashable ,Decodable, Identifiable {
+//nonisolated
+struct JokesModel: Hashable ,nonisolated Decodable, Identifiable {
     let categories: [String]
     let createdAt: String
     let iconURL: String

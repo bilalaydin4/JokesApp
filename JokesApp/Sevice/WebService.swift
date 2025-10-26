@@ -14,7 +14,7 @@ class WebService {
     // with async await
     func downloadJokesAsync(url: URL) async throws -> JokesModel{
         
-        let (data, response) = try await URLSession.shared.data(from: url)
+        let (data, _) = try await URLSession.shared.data(from: url)
         
         let joke = try JSONDecoder().decode(JokesModel.self, from: data)
         

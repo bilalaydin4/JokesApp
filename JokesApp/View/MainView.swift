@@ -34,18 +34,33 @@ struct MainView: View {
                 
                 
                 Button("Get a new joke"){
+                    
+                    // Alamofire
+                    jokesVM.fetchJokesAlamofire()
+                    
+                    // escaping
                    // jokesVM.fetchJokesEscaping(url: URL(string: "https://api.chucknorris.io/jokes/random")!)
-                    Task {
+                    
+                    // async await
+                   /* Task {
                         await jokesVM.fetchJokesAsync(url: URL(string: "https://api.chucknorris.io/jokes/random")!)
-                    }
+                    }*/
                 }
                 
             })
             .navigationTitle("Jokes App")
             
-            .task {
-               await jokesVM.fetchJokesAsync(url: URL(string: "https://api.chucknorris.io/jokes/random")!)
+            // Alamofire
+            .onAppear() {
+                jokesVM.fetchJokesAlamofire()
             }
+            
+            // Async await
+           /* .task {
+               await jokesVM.fetchJokesAsync(url: URL(string: "https://api.chucknorris.io/jokes/random")!)
+            }*/
+            
+            // escaping
             /*.onAppear {
                 jokesVM.fetchJokesEscaping(url: URL(string: "https://api.chucknorris.io/jokes/random")!)
             }*/
